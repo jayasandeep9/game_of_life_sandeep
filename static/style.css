@@ -1,0 +1,35 @@
+body {
+    background-color: #111;
+    color: white;
+    text-align: center;
+    font-family: Arial;
+}
+
+.controls {
+    margin-bottom: 20px;
+}
+
+button {
+    padding: 10px 20px;
+    margin: 5px;
+    border: none;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(20, 20px);
+    justify-content: center;
+    gap: 2px;
+}
+
+.cell {
+    width: 20px;
+    height: 20px;
+    background-color: #333;
+}
+
+.alive {
+    background-color: lime;
+}

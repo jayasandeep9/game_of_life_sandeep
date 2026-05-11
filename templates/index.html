@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Game of Life</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<h1>Conway's Game of Life</h1>
+
+<div class="controls">
+    <button onclick="startGame()">Play</button>
+    <button onclick="stopGame()">Pause</button>
+    <button onclick="resetGame()">Reset</button>
+</div>
+
+<div id="grid" class="grid"></div>
+
+<script>
+let interval;
+
+async function loadGrid() {
+    const response = await fetch('/grid');
+    const data = await response.json();
+
+    const grid = document.getElementById('grid');
+    grid.innerHTML = '';
+
+    data.forEach(row => {
+        row.forEach(cell => {
+            const div = document.createElement('div');
+            div.className = 'cell';
+
+            if (cell === 1) {
+                div.classList.add('alive');
+            }
+
+            grid.appendChild(div);
+        });
+    });
+}
+
+function startGame() {
+    loadGrid();
+    interval = setInterval(loadGrid, 500);
+}
+
+function stopGame() {
+    clearInterval(interval);
+}
+
+async function resetGame() {
+    await fetch('/reset');
+    loadGrid();
+}
+
+loadGrid();
+</script>
+
+</body>
+</html>
